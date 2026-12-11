@@ -11,7 +11,7 @@ export default defineConfig(() => {
       react(),
       tailwindcss(),
       {
-        name: 'copy-unbundled-src-assets',
+        name: 'copy-and-fix-src-assets',
         apply: 'build',
         closeBundle(error?: Error): void {
           if (error) {
@@ -20,8 +20,33 @@ export default defineConfig(() => {
           const distDir = path.resolve(__dirname, 'dist');
           const srcAssets = path.resolve(__dirname, 'src/assets');
           const distAssets = path.resolve(distDir, 'src/assets');
+
+          // 1. Salin folder src/assets ke dalam dist/src/assets
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, { recursive: true, force: true });
+          }
+
+          // 2. Perbaiki path /src/assets/ menjadi /portfolioo/src/assets/ di semua file hasil build
+          const fixPathsInDir = (dir: string) => {
+            for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+              const fullPath = path.join(dir, entry.name);
+              if (entry.isDirectory()) {
+                fixPathsInDir(fullPath);
+              } else if (/\.(js|html|css)$/.test(entry.name)) {
+                const content = fs.readFileSync(fullPath, 'utf8');
+                if (content.includes('/src/assets/')) {
+                  fs.writeFileSync(
+                    fullPath,
+                    content.replaceAll('"/src/assets/', '"/portfolioo/src/assets/').replaceAll("'/src/assets/", "'/portfolioo/src/assets/"),
+                    'utf8'
+                  );
+                }
+              }
+            }
+          };
+
+          if (fs.existsSync(distDir)) {
+            fixPathsInDir(distDir);
           }
         },
       },
