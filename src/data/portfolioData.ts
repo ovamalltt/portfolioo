@@ -39,8 +39,8 @@ export interface ReceiptLineItem {
   value: string;
 }
 
-export const PORTRAIT_IMAGE_PATH = '/assets/aistudio/PORTOFINALBAHAN2_d07005af.png';
-export const INTRO_PORTRAIT_IMAGE_PATH = '/assets/aistudio/PORTOFINALBAHAN_1231c5f4.png';
+export const PORTRAIT_IMAGE_PATH = 'public/assets/aistudio/PORTOFINALBAHAN2_d07005af.png';
+export const INTRO_PORTRAIT_IMAGE_PATH = 'public/assets/aistudio/PORTOFINALBAHAN_1231c5f4.png';
 export const CONTACT_EMAIL = 'ramadhan.akmal906@gmail.com';
 export const SOCIAL_HANDLE = '@akmalramdhn';
 export const RESUME_URL = 'https://drive.google.com/file/d/1V-dyZtck7vZRPWHk8FCTCePqmAHPxCOq/view?usp=drive_link';
