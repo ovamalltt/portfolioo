@@ -1,0 +1,94 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-serif-editorial: "Instrument Serif", Georgia, serif;
+  --font-mono-tech: "Space Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    background-color: #F2F2F2;
+    color: #000000;
+    font-family: var(--font-display);
+  }
+
+  body {
+    overflow-x: clip;
+    background-color: #F2F2F2;
+    color: #000000;
+  }
+
+  button:focus-visible,
+  a:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 3px;
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-editorial {
+  font-family: var(--font-serif-editorial);
+}
+
+.font-mono-tech {
+  font-family: var(--font-mono-tech);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle paper grain overlay */
+.paper-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.045'/%3E%3C/svg%3E");
+}
+
+/* Kinetic marquee animation (compositor-only transform) */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 26s linear infinite;
+  will-change: transform;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Serrated thermal receipt top & bottom edges */
+.receipt-edge-top {
+  height: 12px;
+  background-image: linear-gradient(135deg, #EAE4D5 50%, transparent 50%),
+    linear-gradient(225deg, #EAE4D5 50%, transparent 50%);
+  background-position: bottom left;
+  background-size: 14px 12px;
+  background-repeat: repeat-x;
+}
+
+.receipt-edge-bottom {
+  height: 12px;
+  background-image: linear-gradient(45deg, transparent 50%, #EAE4D5 50%),
+    linear-gradient(-45deg, transparent 50%, #EAE4D5 50%);
+  background-position: top left;
+  background-size: 14px 12px;
+  background-repeat: repeat-x;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-marquee {
+    animation: none;
+  }
+  html {
+    scroll-behavior: auto;
+  }
+}
