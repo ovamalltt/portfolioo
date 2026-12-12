@@ -155,7 +155,7 @@ export function HeroSection() {
                       <div className="relative aspect-[4/4] w-full overflow-hidden rounded-xl border border-[#000000] bg-[#B6B09F]/30">
                         {!portraitError ? (
                           <img
-                            src={PORTRAIT_IMAGE_PATH}
+                            src="/portfolioo/assets/aistudio/PORTOFINALBAHAN2_d07005af.png"
                             alt="Muhammad Akmal Ramadhan portrait"
                             referrerPolicy="no-referrer"
                             draggable={false}
