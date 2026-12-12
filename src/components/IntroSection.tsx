@@ -57,7 +57,7 @@ export function IntroSection() {
               <div className="aspect-[4/4.5] w-full overflow-hidden border border-[#000000] bg-[#B6B09F]/30">
                 {!imgError ? (
                   <img
-                    src={INTRO_PORTRAIT_IMAGE_PATH}
+                    src="/portfolioo/assets/aistudio/PORTOFINALBAHAN_1231c5f4.png"
                     alt="Editorial print portrait of Muhammad Akmal Ramadhan"
                     referrerPolicy="no-referrer"
                     onError={() => setImgError(true)}
